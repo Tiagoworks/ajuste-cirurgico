@@ -1,16 +1,19 @@
 # Engenharia e planejamento
 
-Skill Agent Engenharia e Código Limpo: conduz o desenvolvimento diário de software da validação de requisitos ao código limpo, seguro e testado. Acione para planejar, refatorar, corrigir bugs com diff cirúrgico, aplicar TDD/Playwright ou desenhar IDPs. Otimizada para economia de janela de contexto (carregamento progressivo), mantendo estrutura enxuta com 4 referências sob demanda. Não use para backend completo (construir-backend-e-apis) nem UI.
+Skill Agent Ajuste Cirúrgico: conduz o desenvolvimento diário de software da validação de requisitos ao código limpo, seguro e testado. Acione para planejar, refatorar, corrigir bugs com diff cirúrgico, ou aplicar TDD/Playwright. Não use para backend completo (`backend-apis`), UI (`sites-e-apps`), auditoria multi-ciclo (`multi-agentes`), compactação para IA (`compactar-para-ia`), scripts ou automações standalone (`automacao-scripts`) nem push/GitHub (`github-release`).
 
-**Tipo:** Skill Agent (opera de forma adaptativa com critérios objetivos para decidir entre passada direta e etapas com gates, usando carregamento progressivo para economizar janela de contexto).
+**Tipo:** Skill Agent com **Agent Loop por nível** (Nível 1: 1 passada com auto-promoção ao Nível 2 se falhar; Nível 2: até **2 rodadas**; Nível 3: até **3 rodadas**), gates `PASS`/`CORRIGIR` e saída limpa `REVISAR` com loop cirúrgico apenas no ponto reprovado.
+
+**Carregamento progressivo e otimização de contexto:** esta skill é compactada para manter o `SKILL.md` enxuto e carregar apenas a referência necessária sob demanda, sem encher a janela de contexto.
 
 ## Estrutura da skill
 
 - `SKILL.md`
-- `.gitignore`
+- `README.md`
+- `LICENSE`
+- `scripts/diff_guard.py`
 - `references/disciplina-de-codigo-cirurgico.md`
 - `references/planejamento-tdd-e-execucao.md`
-- `references/portais-internos-e-plataformas.md`
 - `references/sabatina-de-requisitos.md`
 
 ## Licença

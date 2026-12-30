@@ -6,9 +6,9 @@
 
 Use esta condução antes de desenhar ou implementar quando a proposta ainda estiver aberta ou com premissas implícitas:
 
-1. **Uma pergunta ou ramificação por turno:** faça 1 pergunta curta e de alto impacto por turno (ou 1 ramificação coesa). Nunca despeje listas longas de perguntas desconexas de uma vez.
+1. **Uma pergunta ou ramificação por turno (modo interativo):** no modo interativo, faça 1 pergunta curta e de alto impacto por turno (ou 1 ramificação coesa). Em one-shot, adote a premissa padrão com template explícito e entregável.
 2. **Opções concretas com recomendação padrão:** em toda decisão ambígua, apresente 2 a 3 opções concretas e indique 1 recomendação padrão com motivo técnico objetivo.
-3. **Verifique no código antes de perguntar:** se a resposta já existir no repositório, na configuração ou na documentação, descubra sozinho em vez de transferir a checagem ao usuário.
+3. **Verifique antes de perguntar:** siga `Regras inegociáveis` em `SKILL.md` (reaproveite o contexto disponível antes de transferir qualquer checagem ao usuário).
 
 ## Regra binária de encerramento
 
@@ -20,14 +20,14 @@ Encerre a sabatina imediatamente quando todas as condições abaixo forem verdad
 
 ## Contrato de escopo obrigatório
 
-Ao fechar a sabatina, entregue um resumo curto com exatamente estes 4 campos antes de propor plano ou editar código:
+No modo interativo, ao fechar a sabatina, entregue um resumo curto com estes 4 campos antes de propor plano ou editar código; em one-shot, inclua os mesmos 4 campos junto da entrega final com as premissas padrão adotadas:
 
 - **Escopo confirmado:** o que entra na entrega e qual comportamento será construído.
 - **Fora de escopo:** o que fica explicitamente excluído desta entrega.
 - **Decisões e restrições:** escolhas técnicas fechadas, compatibilidade, segurança e limites operacionais.
 - **Critério de pronto verificável:** comando, teste ou evidência objetiva que comprova a conclusão.
 
-## Eixos obrigatórios de verificação
+## Eixos de verificação
 
 Avalie apenas os eixos pertinentes ao risco da tarefa:
 
@@ -35,4 +35,3 @@ Avalie apenas os eixos pertinentes ao risco da tarefa:
 2. **Limites e escala:** qual é o volume máximo esperado de dados ou requisições e como paginar, filtrar ou limitar uso?
 3. **Autorização e privacidade:** quem pode ler, criar, editar ou excluir cada recurso, e quais dados são sensíveis?
 4. **Compatibilidade e migração:** existe dado legado, formato salvo ou contrato público que não pode quebrar?
-5. **Critério de pronto:** qual evidência objetiva vai comprovar que a solução funciona no cenário real?

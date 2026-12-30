@@ -1,6 +1,6 @@
 # Planejamento, TDD e execução
 
-**Quando usar:** features multi-etapa, migrações críticas, criação/reparo de testes unitários (TDD), testes de integração ou E2E anti-flake em Playwright.
+**Quando usar:** funcionalidades em múltiplas etapas, migrações críticas, criação/reparo de testes unitários (TDD), testes de integração ou E2E anti-flake em Playwright.
 
 ## Os três portões binários de TDD
 
@@ -19,30 +19,38 @@ Cada comportamento crítico ou correção de bug só avança de fase quando o po
 
 - **Unitários:** cubra regras de negócio puras, transformações de dados, validações e casos de borda sem depender de rede ou banco.
 - **Integração e contrato:** valide fronteiras críticas contra banco de dados, filas ou contratos reais de API para detectar incompatibilidades de schema, query e serialização.
-- **E2E (ex.: Playwright):** reserve exclusivamente para os fluxos críticos de negócio ponta a ponta (como login, checkout ou criação do recurso principal), sem invadir a camada de QA visual de `criar-sites-e-web-apps`.
+- **E2E (ex.: Playwright):** reserve exclusivamente para os fluxos críticos de negócio ponta a ponta (como login, checkout ou criação do recurso principal), sem invadir a camada de QA visual de `sites-e-apps`.
 
 ## E2E anti-flake (Playwright)
 
-- **Locators semânticos:** priorize `getByRole`, `getByLabel` e `getByTestId` (use `exact: true` antes de recorrer a `first()` ou `nth()`), evitando seletores CSS estruturais ou XPath frágeis.
+- **Locators semânticos:** priorize `getByRole`, `getByLabel` e `getByTestId` (use `exact: true` em `getByRole`/`getByLabel`/`getByText` antes de recorrer a `first()` ou `nth()`; `getByTestId` aceita `string | RegExp` e não tem opção `exact`), evitando seletores CSS estruturais ou XPath frágeis.
 - **Web-first assertions:** use asserções com auto-wait (`await expect(locator).toBeVisible()`); proíba `page.waitForTimeout()` com tempo fixo.
-- **Isolamento e sincronização de rede:** isole estado e autenticação por teste (`storageState` limpo ou massa de dados dedicada) e crie a promessa `page.waitForResponse(...)` **antes** de disparar o clique ou submit.
-- **Diagnóstico e regra anti-workaround:** habilite `trace: 'on-first-retry'` no CI para inspecionar falhas reais; corrija a causa raiz na aplicação em vez de mascarar instabilidade com retries cegos ou esperas arbitrárias.
+- **Isolamento e sincronização de rede:** isole estado e autenticação por teste (`storageState` limpo ou massa de dados dedicada) e crie a promessa `page.waitForResponse(...)` **antes** de disparar o clique ou envio.
+- **Diagnóstico e regra contra contornos:** habilite `trace: 'on-first-retry'` no CI para inspecionar falhas reais; corrija a causa raiz na aplicação em vez de mascarar instabilidade com retries cegos ou esperas arbitrárias.
 
 ## Fronteira de migrações de banco de dados
 
-Para migrações SQL zero-downtime (*expand-contract*, `lock_timeout`, `CREATE INDEX CONCURRENTLY`, RLS e pooling), delegue para `construir-backend-e-apis`; mantenha aqui apenas planos de migração de código, contratos internos e suítes TDD/E2E.
+Para migrações SQL zero-downtime (*expand-contract*, `lock_timeout`, `CREATE INDEX CONCURRENTLY`, RLS e pooling), delegue para `backend-apis`; mantenha aqui apenas planos de migração de código, contratos internos e suítes TDD/E2E.
 
 ## Estrutura de cada etapa
 
 - **Objetivo único:** concentre 1 comportamento ou módulo coeso por etapa.
-- **Teste de verificação:** defina entrada, ação e asserção exata antes ou junto do código de produção.
+- **Teste de verificação:** defina entrada, ação e asserção exata antes do código de produção.
 - **Isolamento de efeitos colaterais:** simule rede, relógio e APIs externas em testes unitários para execução rápida e determinística.
-- **Verificação real obrigatória:** nunca declare concluído sem rodar os comandos de validação pertinentes ou registrar explicitamente a ausência de runtime.
 
 ## Teto de causa raiz
 
-Toda falha na validação exige correção da causa raiz, nunca contorno cosmético. Se 2 a 3 tentativas diretas sobre a mesma falha não resolverem o problema, pare imediatamente de iterar no mesmo caminho e escale com diagnóstico objetivo contendo:
+Toda falha na validação exige correção da causa raiz, nunca contorno cosmético. Se **3 tentativas diretas** sobre a mesma falha não resolverem o problema (alinhado ao teto de **3 rodadas** do Nível 3 em `SKILL.md`), pare imediatamente de iterar no mesmo caminho e escale com diagnóstico objetivo contendo:
 
 1. O sintoma exato e o comando que falhou.
 2. As hipóteses já testadas e descartadas com evidência de saída.
 3. As opções concretas para destravar (mudança de abordagem, ajuste de escopo ou dependência externa).
+
+## Apoio gratuito de documentação viva e AppSec local
+
+- **Documentação atualizada (`Context7`):** `github.com/upstash/context7` (`@upstash/context7-mcp` / `ctx7`, cliente MIT, plano grátis de `1.000` chamadas/mês para libs públicas) para evitar alucinação de APIs em bibliotecas recentes.
+- **Varredura AppSec local (`Strix`):** `github.com/usestrix/strix` (CLI local Apache-2.0 com Docker + LLM BYOK; `npx skills add usestrix/strix`) para testes ofensivos e auditoria de segurança antes de release.
+
+- **Disciplina AppSec com PoC verificável (`Strix`):** só reporte ou encerre vulnerabilidade com PoC reproduzível (nunca descarte achado sem reexecutar o PoC); corrija a causa raiz com defesa nativa do framework e re-escaneie com `--scope-mode diff`. Modo headless para agentes/CI: `strix -n -t <target> --scan-mode quick|standard|deep --max-budget <USD> --fail-on high` (gera `findings.sarif` 2.1.0 e `run.json`; verifique `run.json`, pois parada por budget pode retornar exit `0`; em diretório local `-t` monta gravável no sandbox, faça commit/stash antes).
+
+- **Ecossistema gratuito de caça-bugs, SCA e segredos (citações):** **Playwright MCP** (`microsoft/playwright-mcp`, Apache-2.0, `--caps=testing,devtools`, snapshot de acessibilidade/console/network), **Google OSV-Scanner V2** (`google/osv-scanner`, Apache-2.0, `osv-scanner scan source -r .` e `--licenses`), **Gitleaks** (`gitleaks/gitleaks`, MIT CLI, `gitleaks protect --staged --redact`; evitar `gitleaks-action >= v2` em orgs que exige chave), **Trivy + Trivy MCP** (`aquasecurity/trivy`, Apache-2.0 / plugin MIT `trivy mcp`, vuln/secret/IaC/SBOM) e **Semgrep** (`semgrep mcp`, engine **LGPL-2.1**, regras oficiais com restrição contra produtos concorrentes). No **Context7**, prefira passar o ID da lib direto em `query-docs` com `version` fixada (`get-library-docs` foi removida na v2.0.0).
